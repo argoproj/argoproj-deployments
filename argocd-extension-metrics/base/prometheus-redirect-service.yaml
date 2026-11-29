@@ -9,7 +9,7 @@ spec:
   type: ExternalName
   ### The extension default configuration expects the prometheus-operated to be in the monitoring namespace
   ### This redirects the traffic to the correct namespace where prometheus-operator is installed
-  externalName: prometheus-operated.prometheus-operator.svc.cluster.local
+  externalName: prometheus-operated.prometheus-operator.svc.cluster.local.
   ports:
     - name: http-web
       port: 9090
