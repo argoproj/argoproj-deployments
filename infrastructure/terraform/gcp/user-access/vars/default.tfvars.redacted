@@ -4,6 +4,7 @@ account_admins = [
   // "user:<Michael Crenshaw@example.com>",
   // "user:<Leonardo Almeida@example.com>",
   // "user:<Regina Voloshin@example.com>",
+  // "user:<Alan Clucas@example.com>",
 ]
 
 admins = [
