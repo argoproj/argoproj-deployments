@@ -1,4 +1,4 @@
-# Remote state module
+# Network module
 
 This module creates a VPC and DNS zone that can be used by GKE clusters.
 
@@ -6,14 +6,17 @@ This module creates a VPC and DNS zone that can be used by GKE clusters.
 
 - OpenTofu (>= 1.6)
 - GCloud CLI (>= 464.0.0)
+- Permissions: `admins` or `account_admins` in the [user-access module](../user-access/README.md)
 
 ## Usage
 
 ### Deploy changes
 
-To apply changes to the module, log in with a user that has been added as an admin in the [user-access module](../user-access/README.md) and run the following commands
+Follow [Getting started](../README.md#getting-started) to get access, install the tools and learn the change workflow. Then run:
 
 ```
+make login
+
 make plan
 
 make apply

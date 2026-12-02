@@ -6,6 +6,7 @@ Manages IAM permissions in the GCP project.
 
 - OpenTofu (>= 1.6)
 - GCloud CLI (>= 464.0.0)
+- Permissions: `account_admins` in this module
 
 ## Usage
 
@@ -31,22 +32,22 @@ The Makefile keeps the local file and the bucket copy in sync:
 
 To initialize the permission, the module needs to be deployed locally, then imported in the remote state.
 
-1. First, run the `./user-access` module without specifying a `state_bucket`. Add your user as part of the `account_admins` list. This requires at least the permissions from the roles `roles/iam.roleAdmin` and `roles/resourcemanager.projectIamAdmin` to be already given to the current user in the project.
+1. First, run the `./user-access` module without a `backend` configuration. Add your user as part of the `account_admins` list. This requires at least the permissions from the roles `roles/iam.roleAdmin` and `roles/resourcemanager.projectIamAdmin` to be already given to the current user in the project.
 2. After the module is applied, you need to create the remote state. Follow the instructions in the [remote-state module](../remote-state/README.md).
-3. When the remote state is created, update the variable `state_bucket`, and add the `backend` configuration to the `terraform.tf` file.
+3. When the remote state is created, add the `backend` configuration to the `terraform.tf` file.
 4. Finally, run `make plan`. It will ask you if you want to migrate your local state file to the remote state. Enter `yes`. Delete the local state files on success.
 
 ### Add a new user
 
 1. Log in with a user that is currently an admin: `make login`
 2. Download the current tfvars: `make pull-vars`
-3. Add the email address of the new user to the corresponding list of permissions in `vars/default.tfvars` (e.g. `account_admins` for admin permissions, `k8s_admins` for Kubernetes admin permissions, etc.)
+3. Add the **primary email** of the new user's Google account (see [Request access](../README.md#2-request-access)) to the corresponding list of permissions in `vars/default.tfvars` (e.g. `account_admins` for admin permissions, `k8s_admins` for Kubernetes admin permissions, etc.)
 4. Add the user's name to `vars/default.tfvars.redacted` and open a PR with that change
 5. Proceed to "Deploy changes"
 
 ### Deploy changes
 
-To apply changes to the module, log in with a user that is currently an admin and run the following commands
+Follow [Getting started](../README.md#getting-started) for the tools, login and change workflow. Then run:
 
 ```
 make pull-vars  # skip if you already pulled and edited the file

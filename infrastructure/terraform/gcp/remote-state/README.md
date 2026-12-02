@@ -6,6 +6,7 @@ This module creates a bucket that will store the Terraform remote state used by 
 
 - OpenTofu (>= 1.6)
 - GCloud CLI (>= 464.0.0)
+- Permissions: `account_admins` in the [user-access module](../user-access/README.md)
 
 ## Usage
 
@@ -22,10 +23,11 @@ To initialize the module, it needs to be deployed locally, then imported in the 
 
 ### Deploy changes
 
-
-To apply changes to the module, log in with a user that has been added as an admin in the [user-access module](../user-access/README.md) and run the following commands
+Follow [Getting started](../README.md#getting-started) to get access, install the tools and learn the change workflow. Then run:
 
 ```
+make login
+
 make plan
 
 make apply
