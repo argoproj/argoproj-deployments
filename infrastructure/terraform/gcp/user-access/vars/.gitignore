@@ -1,4 +1,5 @@
-### Currently, personal gmails are in the variable file.
-### Exclude it for now to not expose them until a data source
-### is decided to store them.
+### The variable file contains personal emails, so it is not committed.
+### The source of truth is stored in the remote state bucket,
+### see `make pull-vars` in the module Makefile.
 *.tfvars
+.default.tfvars.*

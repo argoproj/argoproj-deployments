@@ -22,7 +22,7 @@ variable "k8s_viewers" {
   default     = []
 }
 variable "state_bucket" {
-  description = "The terraform remote state bucket. When specified, it will give permission to users to use the remote state"
+  description = "Unused. Kept so that existing tfvars setting it remain valid."
   type        = string
   default     = ""
 }
