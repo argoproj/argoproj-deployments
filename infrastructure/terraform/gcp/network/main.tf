@@ -98,6 +98,19 @@ locals {
       ttl     = 300
       records = ["did=did:plc:vfsdpszrz7vp2u2k7vwto4g7"]
     },
+	# Delegates wf.argoproj.io to OCI DNS, for the cluster in
+	# argoproj/argo-workflows-infra.
+	{
+      name    = "wf"
+      type    = "NS"
+      ttl     = 300
+      records = [
+		"ns1.p201.dns.oraclecloud.net.",
+		"ns2.p201.dns.oraclecloud.net.",
+		"ns3.p201.dns.oraclecloud.net.",
+		"ns4.p201.dns.oraclecloud.net.",
+	  ]
+	},
   ]
 }
 
